@@ -4,9 +4,22 @@ import { useOroxStore } from '../store/useOroxStore';
 
 export const OroxLogo: React.FC = () => {
   const onboardingComplete = useOroxStore((s) => s.onboardingComplete);
+  const accountName = useOroxStore((s) => s.accountName);
+  const deviceName = useOroxStore((s) => s.deviceName);
+  const topBarMode = useOroxStore((s) => s.topBarMode);
 
-  const content = (
-    <span className="inline-flex items-center gap-1.5 select-none">
+  const identityEl = (
+    <span className="inline-flex items-center gap-1.5 min-w-0 font-mono text-[11px] leading-none tracking-[0.03em] select-none">
+      <span className="text-lux-ivory font-medium truncate">{accountName}</span>
+      <span className="text-lux-gold/80 shrink-0" aria-hidden="true">
+        |
+      </span>
+      <span className="text-lux-secondary truncate">{deviceName}</span>
+    </span>
+  );
+
+  const brandEl = (
+    <span className="inline-flex items-center gap-1.5 shrink-0 select-none">
       <svg
         className="w-4 h-4 shrink-0"
         viewBox="0 0 24 24"
@@ -32,21 +45,35 @@ export const OroxLogo: React.FC = () => {
     </span>
   );
 
-  return (
-    <div className="w-full px-6 pt-3.5 pb-1 flex items-center justify-start shrink-0 relative z-30">
-      {!onboardingComplete ? (
-        <div aria-label="ORoX" className="inline-flex items-center">
-          {content}
+  const logoWrapper = !onboardingComplete ? (
+    <div aria-label="ORoX" className="inline-flex items-center shrink-0">
+      {brandEl}
+    </div>
+  ) : (
+    <Link
+      to="/home"
+      aria-label="ORoX Home"
+      className="inline-flex items-center shrink-0 rounded-full px-1.5 py-0.5 -mr-1.5 opacity-95 hover:opacity-100 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
+    >
+      {brandEl}
+    </Link>
+  );
+
+  if (topBarMode === 'right') {
+    return (
+      <div className="w-full px-6 pt-3.5 pb-1 flex items-center justify-end gap-3 shrink-0 relative z-30">
+        <div className="inline-flex items-center gap-2.5 min-w-0 max-w-full">
+          {identityEl}
+          {logoWrapper}
         </div>
-      ) : (
-        <Link
-          to="/home"
-          aria-label="ORoX Home"
-          className="inline-flex items-center rounded-full px-1.5 py-0.5 -ml-1.5 opacity-95 hover:opacity-100 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
-        >
-          {content}
-        </Link>
-      )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full px-6 pt-3.5 pb-1 flex items-center justify-between gap-6 shrink-0 relative z-30">
+      <div className="min-w-0 max-w-[62%] flex items-center">{identityEl}</div>
+      {logoWrapper}
     </div>
   );
 };

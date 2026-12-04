@@ -21,7 +21,9 @@ export const DisplayPage: React.FC = () => {
   const brightness = useOroxStore((s) => s.brightness);
   const clockStyle = useOroxStore((s) => s.clockStyle);
   const is24Hour = useOroxStore((s) => s.is24Hour);
+  const topBarMode = useOroxStore((s) => s.topBarMode);
   const setDisplayConfig = useOroxStore((s) => s.setDisplayConfig);
+  const setTopBarMode = useOroxStore((s) => s.setTopBarMode);
   const triggerTapFeedback = useOroxStore((s) => s.triggerTapFeedback);
 
   return (
@@ -218,6 +220,46 @@ export const DisplayPage: React.FC = () => {
                 }`}
               />
             </button>
+          </div>
+          <div className="pt-3 border-t border-white/[0.08] flex flex-col gap-2.5">
+            <span className="font-mono text-lux-label uppercase text-lux-secondary">
+              Status bar camera cutout
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              {(
+                [
+                  { id: 'split', label: 'Middle · Split' },
+                  { id: 'right', label: 'Side · Right' },
+                ] as const
+              ).map((opt) => {
+                const active = topBarMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      triggerTapFeedback('tick');
+                      setTopBarMode(opt.id);
+                    }}
+                    className={`relative z-10 py-2 rounded-full font-mono text-lux-label uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold ${
+                      active
+                        ? 'text-lux-ivory'
+                        : 'bg-lux-bg text-lux-secondary border border-white/[0.08]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="topbar-mode-pill"
+                        transition={{ duration: 0.2, ease: LUX_EASE }}
+                        className="absolute inset-0 rounded-full bg-lux-bg border border-lux-gold -z-10"
+                      />
+                    )}
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </section>
       </main>

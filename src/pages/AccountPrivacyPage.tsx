@@ -8,6 +8,8 @@ export const AccountPrivacyPage: React.FC = () => {
   const navigate = useNavigate();
   const state = useOroxStore();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [editingName, setEditingName] = useState(false);
+  const [nameDraft, setNameDraft] = useState(state.accountName);
 
   const exportJson = () => {
     const payload = {
@@ -75,10 +77,49 @@ export const AccountPrivacyPage: React.FC = () => {
                 {state.accountName.charAt(0)}
               </span>
             </div>
-            <div className="flex flex-col gap-0.5 min-w-0">
-              <span className="font-sans text-lux-title text-lux-ivory truncate">
-                {state.accountName}
-              </span>
+            <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+              {editingName ? (
+                <form
+                  className="flex items-center gap-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    state.setAccountName(nameDraft);
+                    setEditingName(false);
+                  }}
+                >
+                  <input
+                    type="text"
+                    value={nameDraft}
+                    onChange={(e) => setNameDraft(e.target.value)}
+                    maxLength={24}
+                    aria-label="Your name"
+                    autoFocus
+                    className="w-full min-w-0 rounded-lg bg-lux-bg border border-lux-gold/60 px-2.5 py-1 font-sans text-lux-body text-lux-ivory focus:outline-none focus:ring-1 focus:ring-lux-gold"
+                  />
+                  <button
+                    type="submit"
+                    className="px-2.5 py-1 rounded-full bg-lux-gold text-lux-on-gold font-mono text-lux-micro uppercase shrink-0"
+                  >
+                    Save
+                  </button>
+                </form>
+              ) : (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-sans text-lux-title text-lux-ivory truncate">
+                    {state.accountName}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNameDraft(state.accountName);
+                      setEditingName(true);
+                    }}
+                    className="font-mono text-lux-micro uppercase text-lux-gold hover:underline shrink-0"
+                  >
+                    Edit
+                  </button>
+                </div>
+              )}
               <span className="font-mono text-lux-label text-lux-secondary truncate">
                 {state.accountEmail}
               </span>
