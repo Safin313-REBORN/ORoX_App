@@ -126,11 +126,11 @@ export const MoodsLibraryPage: React.FC = () => {
                 key={tile.mood}
                 type="button"
                 aria-pressed={selected}
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 whileHover={reduced ? undefined : { y: -2 }}
                 whileTap={reduced ? undefined : { scale: 0.97 }}
-                transition={{ duration: 0.28, delay: idx * 0.045, ease: LUX_EASE }}
+                transition={{ duration: 0.18, delay: idx * 0.02, ease: LUX_EASE }}
                 onHoverStart={() => setHoveredMood(tile.mood)}
                 onHoverEnd={() => setHoveredMood(null)}
                 onClick={() => void setMood(tile.mood, 'tap')}
@@ -177,7 +177,7 @@ export const MoodsLibraryPage: React.FC = () => {
             void setMood(currentMood, 'tap');
             showToast(`Previewing ${currentMood} on ORoX`);
           }}
-          className="pointer-events-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-lux-gold text-lux-on-gold font-sans text-lux-cta shadow-[0_14px_34px_-6px_rgba(201,169,106,0.55),0_10px_28px_rgba(7,7,8,0.9)] backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
+          className="pointer-events-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-lux-gold text-lux-on-gold font-sans text-lux-cta shadow-[0_14px_34px_-6px_rgba(201,169,106,0.55),0_10px_28px_rgba(7,7,8,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
         >
           <svg
             className="w-4 h-4"

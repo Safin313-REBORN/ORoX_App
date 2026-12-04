@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
+import { MotionConfig, motion } from 'motion/react';
 import { PhoneFrame } from './components/PhoneFrame';
 import { BottomNav } from './components/BottomNav';
 import { ToastBanner } from './components/ToastBanner';
@@ -45,34 +45,29 @@ const AnimatedRoutes: React.FC = () => {
 
   const variants = reduced
     ? {
-        initial: { opacity: 0 },
+        initial: { opacity: 0.8 },
         animate: { opacity: 1 },
-        exit: { opacity: 0 },
       }
     : isSubscreen
     ? {
-        initial: { opacity: 0, x: 28 },
+        initial: { opacity: 0.6, x: 14 },
         animate: { opacity: 1, x: 0 },
-        exit: { opacity: 0, x: -12 },
       }
     : {
-        initial: { opacity: 0, y: 8 },
+        initial: { opacity: 0.7, y: 4 },
         animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: -8 },
       };
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto overflow-x-clip flex flex-col relative z-10">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={location.pathname}
-          initial={variants.initial}
-          animate={variants.animate}
-          exit={variants.exit}
-          transition={{ duration: 0.32, ease: LUX_EASE }}
-          className="flex-1 flex flex-col"
-        >
-          <Routes location={location}>
+      <motion.div
+        key={location.pathname}
+        initial={variants.initial}
+        animate={variants.animate}
+        transition={{ duration: 0.14, ease: LUX_EASE }}
+        className="flex-1 flex flex-col"
+      >
+        <Routes location={location}>
             <Route
               path="/"
               element={<Navigate to={onboardingComplete ? '/home' : '/welcome'} replace />}
@@ -97,9 +92,8 @@ const AnimatedRoutes: React.FC = () => {
               path="*"
               element={<Navigate to={onboardingComplete ? '/home' : '/welcome'} replace />}
             />
-          </Routes>
-        </motion.div>
-      </AnimatePresence>
+        </Routes>
+      </motion.div>
     </div>
   );
 };
@@ -154,11 +148,9 @@ const AppShell: React.FC = () => {
         <OroxLogo />
         <RoutineScheduler />
         <OfflineConnectivityNotice />
-        <LayoutGroup>
-          <AnimatedRoutes />
-          <ToastBanner />
-          {showNav && <BottomNav />}
-        </LayoutGroup>
+        <AnimatedRoutes />
+        <ToastBanner />
+        {showNav && <BottomNav />}
       </PhoneFrame>
     </MotionConfig>
   );

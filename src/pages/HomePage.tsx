@@ -53,7 +53,7 @@ export const HomePage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/settings')}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-lux-card/80 backdrop-blur-md border border-white/[0.08] shrink-0 hover:border-lux-gold/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-lux-card/95 border border-white/[0.08] shrink-0 hover:border-lux-gold/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
         >
           <span
             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
@@ -144,7 +144,7 @@ export const HomePage: React.FC = () => {
                   navigate('/moods/display');
                 }
               }}
-              className="cursor-pointer p-4 rounded-card bg-lux-card/85 backdrop-blur-md border border-white/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
+              className="cursor-pointer p-4 rounded-card bg-lux-card/95 border border-white/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
             >
               <div className="flex items-center justify-between gap-2 w-full">
                 <span className="font-mono text-lux-label uppercase text-lux-secondary">
@@ -174,7 +174,7 @@ export const HomePage: React.FC = () => {
               </div>
             </LuxCard>
 
-            <LuxCard className="p-4 rounded-card bg-lux-card/85 backdrop-blur-md border border-white/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-3.5">
+            <LuxCard className="p-4 rounded-card bg-lux-card/95 border border-white/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-lux-label uppercase text-lux-secondary">
                   Weather
@@ -210,7 +210,7 @@ export const HomePage: React.FC = () => {
             </LuxCard>
           </div>
 
-          <LuxCard className="px-4 py-3 rounded-card bg-lux-card/85 backdrop-blur-md border border-white/[0.08] shadow-[0_10px_28px_rgba(0,0,0,0.4)] flex items-center justify-between gap-3">
+          <LuxCard className="px-4 py-3 rounded-card bg-lux-card/95 border border-white/[0.08] shadow-[0_10px_28px_rgba(0,0,0,0.4)] flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <svg
                 className="w-4 h-4 text-lux-gold shrink-0"

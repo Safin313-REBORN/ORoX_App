@@ -47,15 +47,13 @@ export const RobotFaceSvg: React.FC<{
 
   return (
     <svg viewBox="0 0 220 140" className={`relative z-10 ${className}`} aria-hidden="true">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.g
-          key={mood}
-          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-          animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-        >
+      <motion.g
+        key={mood}
+        initial={reducedMotion ? { opacity: 0.7 } : { opacity: 0.65, scale: 0.96 }}
+        animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+      >
           {/* EYES */}
           {(mood === 'idle' || mood === 'happy' || mood === 'talk') && (
             <motion.g
@@ -277,7 +275,6 @@ export const RobotFaceSvg: React.FC<{
             />
           )}
         </motion.g>
-      </AnimatePresence>
     </svg>
   );
 };
@@ -314,6 +311,7 @@ export const RobotTwin: React.FC<RobotTwinProps> = ({
   const holdTimer = useRef<number | null>(null);
   const heldRef = useRef(false);
   const dragHistory = useRef<{ x: number; t: number }[]>([]);
+  const lastGazeTs = useRef(0);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -377,16 +375,18 @@ export const RobotTwin: React.FC<RobotTwinProps> = ({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!screenRef.current || reducedMotion) return;
-    const rect = screenRef.current.getBoundingClientRect();
-    if (mood === 'happy' || mood === 'idle') {
+    const now = performance.now();
+    if ((mood === 'happy' || mood === 'idle') && now - lastGazeTs.current > 48) {
+      lastGazeTs.current = now;
+      const rect = screenRef.current.getBoundingClientRect();
       const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
       const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
       setGaze({ x: Number((nx * 5).toFixed(1)), y: Number((ny * 5).toFixed(1)) });
     }
     if (interactive && e.buttons === 1) {
-      const now = Date.now();
-      dragHistory.current.push({ x: e.clientX, t: now });
-      dragHistory.current = dragHistory.current.filter((p) => now - p.t < 450);
+      const ts = Date.now();
+      dragHistory.current.push({ x: e.clientX, t: ts });
+      dragHistory.current = dragHistory.current.filter((p) => ts - p.t < 450);
       if (dragHistory.current.length >= 6) {
         let reversals = 0;
         for (let i = 2; i < dragHistory.current.length; i++) {
@@ -422,8 +422,6 @@ export const RobotTwin: React.FC<RobotTwinProps> = ({
 
   return (
     <motion.div
-      layoutId={sharedLayout && !reducedMotion ? 'orox-robot-twin' : undefined}
-      transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
       className={`relative w-full ${sizeClasses.wrap} ${interactive ? 'cursor-pointer select-none' : ''}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -457,7 +455,10 @@ export const RobotTwin: React.FC<RobotTwinProps> = ({
         />
       )}
       <div
-        className="pointer-events-none absolute -inset-6 rounded-full bg-lux-cream/[0.08] blur-2xl"
+        className="pointer-events-none absolute -inset-8 rounded-full"
+        style={{
+          background: 'radial-gradient(circle, rgba(246,239,217,0.09) 0%, transparent 68%)',
+        }}
         aria-hidden="true"
       />
 
@@ -599,8 +600,19 @@ export const RobotTwin: React.FC<RobotTwinProps> = ({
           className="relative mx-auto w-56 h-6 -mt-1.5 flex flex-col items-center pointer-events-none"
           aria-hidden="true"
         >
-          <div className="w-44 h-2.5 rounded-full bg-black/80 blur-md" />
-          <div className="w-36 h-3 -mt-1 rounded-full bg-lux-cream/[0.05] blur-sm" />
+          <div
+            className="w-48 h-4 rounded-full"
+            style={{
+              background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, transparent 72%)',
+            }}
+          />
+          <div
+            className="w-40 h-3 -mt-2 rounded-full"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(246,239,217,0.06) 0%, transparent 72%)',
+            }}
+          />
         </div>
       )}
     </motion.div>

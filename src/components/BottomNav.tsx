@@ -123,7 +123,7 @@ export const BottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Primary Navigation"
-      className="relative z-30 w-[calc(100%-48px)] max-w-[342px] mx-auto mb-4 mt-1 shrink-0 rounded-full bg-lux-card/85 border-white/[0.08] backdrop-blur-xl border shadow-[0_8px_24px_rgba(0,0,0,0.24)] p-1.5"
+      className="relative z-30 w-[calc(100%-48px)] max-w-[342px] mx-auto mb-4 mt-1 shrink-0 rounded-full bg-lux-card/95 border-white/[0.1] border shadow-[0_8px_24px_rgba(0,0,0,0.45)] p-1.5"
     >
       <ul className="flex items-center justify-between gap-1">
         {TABS.map((tab) => {
