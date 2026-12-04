@@ -1,0 +1,6 @@
+{
+  "name": "ORoX",
+  "description": "Companion app for the ORoX desk robot with 1.3-inch OLED moods, voice, focus timer, and routines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

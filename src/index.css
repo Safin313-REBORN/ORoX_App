@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lux-bg: #070708;
+  --color-lux-card: #141416;
+  --color-lux-ivory: #F4F1EA;
+  --color-lux-secondary: #B5B1A8;
+  --color-lux-gold: #C9A96A;
+  --color-lux-on-gold: #14110A;
+  --color-lux-cream: #F6EFD9;
+  --color-lux-ceramic: #F4F2EE;
+  --color-lux-glass: #0B0B0D;
+  --color-lux-ember: #B87D4B;
+  --color-lux-green: #4ADE80;
+  --color-lux-red: #D4736A;
+  --color-eye-mint: #A7F3D0;
+  --color-eye-blue: #93C5FD;
+  --color-eye-amber: #FCD34D;
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 20px;
+  --radius-shell: 28px;
+  --radius-screen: 18px;
+
+  --spacing-btn: 52px;
+
+  --text-lux-hero: 44px;
+  --text-lux-hero--line-height: 48px;
+  --text-lux-hero--letter-spacing: -0.4px;
+
+  --text-lux-serif: 32px;
+  --text-lux-serif--line-height: 36px;
+  --text-lux-serif--letter-spacing: -0.3px;
+
+  --text-lux-timer: 44px;
+  --text-lux-timer--line-height: 48px;
+  --text-lux-timer--letter-spacing: -1px;
+
+  --text-lux-clock: 30px;
+  --text-lux-clock--line-height: 34px;
+  --text-lux-clock--letter-spacing: -0.5px;
+
+  --text-lux-num: 22px;
+  --text-lux-num--line-height: 28px;
+  --text-lux-num--letter-spacing: -0.3px;
+
+  --text-lux-title: 15px;
+  --text-lux-title--line-height: 20px;
+  --text-lux-title--letter-spacing: -0.1px;
+
+  --text-lux-body: 14px;
+  --text-lux-body--line-height: 20px;
+
+  --text-lux-cta: 14px;
+  --text-lux-cta--line-height: 20px;
+  --text-lux-cta--letter-spacing: -0.1px;
+
+  --text-lux-caption: 12px;
+  --text-lux-caption--line-height: 16px;
+
+  --text-lux-label: 11px;
+  --text-lux-label--line-height: 16px;
+  --text-lux-label--letter-spacing: 0.8px;
+
+  --text-lux-micro: 10px;
+  --text-lux-micro--line-height: 14px;
+  --text-lux-micro--letter-spacing: 1.1px;
+}
+
+html,
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: #070708;
+  color: #F4F1EA;
+  overscroll-behavior-y: contain;
+}
+
+/* Custom hairline champagne range slider */
+input[type="range"].lux-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type="range"].lux-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #C9A96A;
+  border: 2px solid #141416;
+  box-shadow: 0 2px 8px rgba(201, 169, 106, 0.45);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type="range"].lux-slider:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].lux-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #C9A96A;
+  border: 2px solid #141416;
+  box-shadow: 0 2px 8px rgba(201, 169, 106, 0.45);
+  cursor: pointer;
+}
+
+/* Slow ambient orb drift loops (transform & opacity only) */
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  50% { transform: translate3d(26px, -22px, 0) scale(1.06); }
+}
+
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  50% { transform: translate3d(-24px, 18px, 0) scale(0.95); }
+}
+
+@keyframes orb-drift-3 {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  50% { transform: translate3d(18px, 24px, 0) scale(1.04); }
+}
+
+@keyframes dizzy-swirl {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.04); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Primary button champagne light sweep */
+@keyframes champagne-sweep {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  30% { opacity: 0.45; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes skeleton-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.orb-loop-1 { animation: orb-drift-1 34s ease-in-out infinite; }
+.orb-loop-2 { animation: orb-drift-2 42s ease-in-out infinite; }
+.orb-loop-3 { animation: orb-drift-3 48s ease-in-out infinite; }
+.orb-sleepy-slow { animation-duration: 76s !important; }
+.ambient-swirl { animation: dizzy-swirl 22s linear infinite; }
+
+.lux-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(246, 239, 217, 0.55), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.lux-sweep:hover::after,
+.lux-sweep:active::after,
+.lux-sweep-once::after {
+  animation: champagne-sweep 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.skeleton-line {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.skeleton-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 106, 0.14), transparent);
+  animation: skeleton-shimmer 1.6s infinite;
+}
+
+/* Subtle static SVG grain texture (3% opacity) */
+.lux-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-loop-1,
+  .orb-loop-2,
+  .orb-loop-3,
+  .ambient-swirl,
+  .skeleton-line::after,
+  .lux-sweep::after {
+    animation: none !important;
+  }
+}
