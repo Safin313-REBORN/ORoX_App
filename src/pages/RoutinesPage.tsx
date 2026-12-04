@@ -72,7 +72,7 @@ export const RoutinesPage: React.FC = () => {
 
   return (
     <div className="flex-1 flex flex-col justify-between pb-4">
-      <header className="px-6 pt-12 pb-3 flex items-center justify-between gap-4">
+      <header className="px-6 pt-3 pb-3 flex items-center justify-between gap-4">
         <div>
           <p className="font-mono text-lux-label uppercase text-lux-secondary">Schedule</p>
           <h1 className="font-serif text-lux-serif text-lux-ivory mt-0.5">Daily rhythm</h1>

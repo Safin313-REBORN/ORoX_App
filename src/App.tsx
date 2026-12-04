@@ -126,7 +126,7 @@ const OfflineConnectivityNotice: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="relative z-30 mx-6 mt-11 px-3 py-1.5 rounded-full bg-lux-card/90 border border-lux-gold/40 text-center font-mono text-lux-micro uppercase text-lux-gold"
+      className="relative z-30 mx-6 mt-2 px-3 py-1.5 rounded-full bg-lux-card/90 border border-lux-gold/40 text-center font-mono text-lux-micro uppercase text-lux-gold"
     >
       Offline mode · Cached locally
     </div>

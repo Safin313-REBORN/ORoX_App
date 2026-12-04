@@ -30,7 +30,7 @@ export const NameWifiPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col justify-between px-6 pt-12 pb-10">
+    <div className="flex-1 flex flex-col justify-between px-6 pt-3 pb-8">
       <header className="flex items-center justify-between">
         <LuxButton
           type="button"

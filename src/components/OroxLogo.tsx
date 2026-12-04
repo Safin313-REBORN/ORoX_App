@@ -32,24 +32,21 @@ export const OroxLogo: React.FC = () => {
     </span>
   );
 
-  if (!onboardingComplete) {
-    return (
-      <div
-        aria-label="ORoX"
-        className="absolute top-3.5 right-6 z-30 pointer-events-none inline-flex items-center"
-      >
-        {content}
-      </div>
-    );
-  }
-
   return (
-    <Link
-      to="/home"
-      aria-label="ORoX Home"
-      className="absolute top-3.5 right-6 z-30 inline-flex items-center rounded-full px-1.5 py-0.5 -mr-1.5 opacity-95 hover:opacity-100 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
-    >
-      {content}
-    </Link>
+    <div className="w-full px-6 pt-3.5 pb-1 flex items-center justify-start shrink-0 relative z-30">
+      {!onboardingComplete ? (
+        <div aria-label="ORoX" className="inline-flex items-center">
+          {content}
+        </div>
+      ) : (
+        <Link
+          to="/home"
+          aria-label="ORoX Home"
+          className="inline-flex items-center rounded-full px-1.5 py-0.5 -ml-1.5 opacity-95 hover:opacity-100 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lux-gold"
+        >
+          {content}
+        </Link>
+      )}
+    </div>
   );
 };

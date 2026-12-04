@@ -37,7 +37,7 @@ export const AccountPrivacyPage: React.FC = () => {
 
   return (
     <div className="flex-1 flex flex-col justify-between pb-4">
-      <header className="px-6 pt-12 pb-2 flex items-center gap-3.5">
+      <header className="px-6 pt-3 pb-2 flex items-center gap-3.5">
         <Link
           to="/settings"
           aria-label="Back to Device settings"

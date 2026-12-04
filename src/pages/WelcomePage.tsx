@@ -20,7 +20,7 @@ export const WelcomePage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col justify-between px-6 pt-12 pb-10">
+    <div className="flex-1 flex flex-col justify-between px-6 pt-3 pb-8">
       <header className="flex items-center justify-between">
         <span className="font-mono text-lux-label uppercase text-lux-secondary">
           Desk Companion
@@ -30,7 +30,7 @@ export const WelcomePage: React.FC = () => {
         </span>
       </header>
 
-      <main className="flex-1 flex flex-col items-center justify-center gap-8 py-6">
+      <main className="flex-1 flex flex-col items-center justify-center gap-6 py-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}

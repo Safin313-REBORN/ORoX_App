@@ -48,7 +48,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="flex-1 flex flex-col justify-between pb-4">
-      <header className="px-6 pt-12 pb-2 flex items-center justify-between gap-3">
+      <header className="px-6 pt-3 pb-2 flex items-center justify-between gap-3">
         <span className="font-mono text-lux-label uppercase text-lux-ivory">Good morning</span>
         <button
           type="button"

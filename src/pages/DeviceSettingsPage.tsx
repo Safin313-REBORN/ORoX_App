@@ -29,7 +29,7 @@ export const DeviceSettingsPage: React.FC = () => {
 
   return (
     <div className="flex-1 flex flex-col justify-between pb-4">
-      <header className="px-6 pt-12 pb-1 flex items-center justify-between gap-3">
+      <header className="px-6 pt-3 pb-1 flex items-center justify-between gap-3">
         <span className="font-mono text-lux-label uppercase text-lux-secondary">Device</span>
         <span className="font-mono text-lux-label uppercase text-lux-gold">
           {status.connected ? 'Paired' : 'Reconnecting'}

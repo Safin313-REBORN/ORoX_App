@@ -25,7 +25,7 @@ export const SpeakPage: React.FC = () => {
 
   return (
     <div className="flex-1 flex flex-col justify-between pb-4">
-      <header className="px-6 pt-12 pb-3 flex items-center justify-between gap-4">
+      <header className="px-6 pt-3 pb-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <RobotTwin
             mood={status.speaking ? 'talk' : status.mood}
