@@ -52,7 +52,7 @@ interface OroxState {
   wifiNetwork: string;
   connectionMode: ConnectionMode;
   reduceMotionOverride: boolean;
-  topBarMode: 'split' | 'right';
+  topBarMode: 'auto' | 'split' | 'right';
 
   deviceStatus: DeviceStatus;
   activeToast: ToastNotice | null;
@@ -156,7 +156,7 @@ interface OroxState {
   setConnectionMode: (mode: ConnectionMode) => void;
   setWifiNetwork: (ssid: string) => void;
   setAccountName: (name: string) => void;
-  setTopBarMode: (mode: 'split' | 'right') => void;
+  setTopBarMode: (mode: 'auto' | 'split' | 'right') => void;
   setReduceMotionOverride: (val: boolean) => void;
   setPrivacyToggle: (key: 'analyticsEnabled' | 'cloudSyncEnabled', val: boolean) => void;
 
@@ -233,7 +233,7 @@ export const useOroxStore = create<OroxState>()(
       wifiNetwork: 'Studio-5G',
       connectionMode: 'online',
       reduceMotionOverride: false,
-      topBarMode: 'split',
+      topBarMode: 'auto',
 
       deviceStatus: activeDeviceService.getStatus(),
       activeToast: null,

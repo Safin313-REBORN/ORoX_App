@@ -70,9 +70,18 @@ export const OroxLogo: React.FC = () => {
     );
   }
 
+  if (topBarMode === 'split') {
+    return (
+      <div className="w-full px-6 pt-3.5 pb-1 flex items-center justify-between gap-6 shrink-0 relative z-30">
+        <div className="min-w-0 max-w-[62%] flex items-center">{identityEl}</div>
+        {logoWrapper}
+      </div>
+    );
+  }
+
   return (
-    <div className="w-full px-6 pt-3.5 pb-1 flex items-center justify-between gap-6 shrink-0 relative z-30">
-      <div className="min-w-0 max-w-[62%] flex items-center">{identityEl}</div>
+    <div className="w-full px-6 pt-3.5 pb-1 flex items-center justify-between md:justify-end gap-4 md:gap-3 shrink-0 relative z-30">
+      <div className="min-w-0 max-w-[62%] md:max-w-[250px] flex items-center">{identityEl}</div>
       {logoWrapper}
     </div>
   );

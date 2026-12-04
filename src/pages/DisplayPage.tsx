@@ -223,13 +223,14 @@ export const DisplayPage: React.FC = () => {
           </div>
           <div className="pt-3 border-t border-white/[0.08] flex flex-col gap-2.5">
             <span className="font-mono text-lux-label uppercase text-lux-secondary">
-              Status bar camera cutout
+              Status bar layout
             </span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-2">
               {(
                 [
-                  { id: 'split', label: 'Middle · Split' },
-                  { id: 'right', label: 'Side · Right' },
+                  { id: 'auto', label: 'Auto' },
+                  { id: 'split', label: 'Split' },
+                  { id: 'right', label: 'Right' },
                 ] as const
               ).map((opt) => {
                 const active = topBarMode === opt.id;
